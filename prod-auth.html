@@ -127,7 +127,7 @@ $('mfaHide').onclick=()=>{$('mfaSecret').value='';};
 $('mfaVerify').onclick=()=>run(async()=>{const code=$('mfaCode').value.trim();$('mfaCode').value='';if(!mfaFactor||!/^\d{6}$/.test(code))fail('OTP 등록 상태 및 6자리 번호 확인 필요');const path='/factors/'+encodeURIComponent(mfaFactor);const c=await api(path+'/challenge',{},session().access_token);const t=await api(path+'/verify',{challenge_id:c.id,code},session().access_token);saveSession(t);$('mfaSecret').value='';const u=await api('/user',undefined,session().access_token);const claims=claimsOf(t.access_token);if(claims.aal!=='aal2'||!u.factors?.some(f=>f.id===mfaFactor&&f.status==='verified'))fail('OTP 검증 결과 미확정');mfaStatus('OTP 등록 및 AAL2 인증 성공');log('OTP 등록 및 AAL2 인증 성공');});
 
 
-const OWNER_CONSENT_READY=false;
+const OWNER_CONSENT_READY=ture;
 // A separate, approved HTTPS origin is mandatory for owner enrollment.
 const OWNER_APPROVED_ORIGIN="https://md-calculator-auth.github.io";
 function ownerOriginReady(){return typeof OWNER_APPROVED_ORIGIN==='string'&&OWNER_APPROVED_ORIGIN.startsWith('https://')&&OWNER_APPROVED_ORIGIN!=='https://godyrock0304-commits.github.io'&&location.origin===OWNER_APPROVED_ORIGIN&&location.origin+location.pathname===CALLBACK&&window.top===window.self&&isSecureContext;}
